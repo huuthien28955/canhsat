@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>CHASE UNIT — Truy Đuổi Tốc Độ</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#07111f;--panel:#0d1b2c;--cyan:#46e5f4;--red:#ff4d5d;--text:#f4f8ff;--muted:#8ea1b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 40%,#122b43 0,#07111f 52%,#050b14 100%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;overflow-x:hidden}.scanlines{pointer-events:none;position:fixed;inset:0;z-index:5;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px 5px)}.shell{max-width:1240px;margin:auto;padding:0 42px;position:relative;z-index:1}.topbar{height:84px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font-weight:900;letter-spacing:1.8px;font-size:17px}.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:var(--cyan);color:#06121e;font-family:'Barlow Condensed';font-size:20px;transform:skew(-8deg)}.brand-light{color:var(--cyan)}.brand small{display:block;font-size:8px;letter-spacing:2px;color:var(--muted);font-weight:600;margin-top:3px}.top-status{font-size:10px;letter-spacing:1.5px;color:#a8bacd}.live-dot{display:inline-block;width:7px;height:7px;background:#4ef5a5;border-radius:50%;box-shadow:0 0 12px #4ef5a5;margin-right:8px}.separator{color:#456078;margin:0 12px}.screen{min-height:calc(100vh - 145px);padding:56px 0 30px}.hidden{display:none!important}.home-screen{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:20px;position:relative}.hero-copy{padding:15px 0 65px;z-index:2}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2.5px;color:var(--cyan);display:flex;align-items:center;gap:9px}.eyebrow span{width:25px;height:2px;background:var(--red)}h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;letter-spacing:1px;margin:20px 0 14px;line-height:.88}h1{font-size:clamp(68px,8vw,112px);font-weight:900}h1 em,h2 em{font-style:normal;color:var(--cyan)}.intro{color:#9eafc3;max-width:450px;font-size:14px;line-height:1.9}.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}.btn{border:0;padding:15px 22px;font-size:10px;font-weight:900;letter-spacing:1.4px;cursor:pointer;transition:.2s;font-family:Inter}.btn-primary{background:var(--cyan);color:#06121e;box-shadow:0 8px 28px #46e5f426}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px #46e5f455}.btn-primary span{font-size:16px;margin-left:20px}.btn-ghost{background:#ffffff08;border:1px solid #ffffff35;color:#e9f2ff}.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}.hero-meta{display:flex;align-items:center;gap:13px;color:#71869e;font-size:9px;letter-spacing:1.5px;margin-top:50px}.hero-meta>span:first-child{color:var(--cyan)}.meta-line{width:28px;height:1px;background:#3a526b}.hero-visual{height:480px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse,#16334b 0,#0b1a2a 50%,transparent 72%)}.radar-ring{position:absolute;border:1px solid #4be7f41b;border-radius:50%;aspect-ratio:1}.ring-one{width:390px}.ring-two{width:270px}.radar-cross{position:absolute;width:430px;height:430px;background:linear-gradient(90deg,transparent 49.8%,#4be7f414 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#4be7f414 50%,transparent 50.2%);border-radius:50%}.hero-car{position:relative;width:230px;height:330px;transform:perspective(500px) rotateX(4deg);filter:drop-shadow(0 30px 28px #000b);background:linear-gradient(90deg,#293b4b,#e8edf2 17%,#fff 50%,#d5dce5 83%,#293b4b);clip-path:polygon(28% 0,72% 0,89% 17%,100% 85%,91% 100%,9% 100%,0 85%,11% 17%);z-index:2}.car-roof{position:absolute;left:26%;top:23%;width:48%;height:34%;background:linear-gradient(90deg,#142c3c,#34566a,#142c3c);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}.car-windshield{position:absolute;left:18%;top:17%;width:64%;height:19%;background:linear-gradient(180deg,#172b3d,#7392a4);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);border:2px solid #a8c5d4}.car-hood{position:absolute;top:58%;left:10%;width:80%;height:24%;background:linear-gradient(90deg,#b5c2ce,#fff 50%,#aebbc8);display:grid;place-items:center;color:#14263a;font-weight:900;font-size:17px;letter-spacing:3px}.car-grille{position:absolute;bottom:8%;left:34%;width:32%;height:7%;background:repeating-linear-gradient(0deg,#172433 0 3px,#71808e 4px 5px)}.car-bumper{position:absolute;bottom:2%;left:10%;width:80%;height:7%;background:#182a3b;border-radius:7px}.car-light{position:absolute;top:62%;width:29px;height:13px;background:#dffcff;box-shadow:0 0 18px #6af3ff}.car-light.left{left:8%}.car-light.right{right:8%}.wheel{position:absolute;width:20px;height:66px;background:#101923;border-radius:5px;top:36%}.wheel-l{left:-5px}.wheel-r{right:-5px}.speed-stamp{position:absolute;right:4%;bottom:19%;border-left:2px solid var(--red);padding-left:12px;z-index:3}.speed-stamp strong{font:800 48px 'Barlow Condensed';display:block}.speed-stamp small{font-size:9px;letter-spacing:2px;color:var(--cyan)}.radar-label{position:absolute;font-size:8px;letter-spacing:1.6px;color:#8197ac}.radar-label b{color:var(--cyan);margin-left:7px}.label-top{top:12%;left:12%}.label-bottom{bottom:13%;left:10%}.visual-caption{position:absolute;bottom:4%;font-size:9px;letter-spacing:2px;color:#8094a8}.visual-caption span{color:var(--red);margin:0 8px}.bottom-strip{position:absolute;bottom:0;left:0;right:0;border-top:1px solid #ffffff16;padding:18px 0;display:flex;justify-content:space-between;color:#62778e;font-size:8px;letter-spacing:1.5px}.footer{border-top:1px solid #ffffff18;padding:18px 0 22px;text-align:center;color:#70849b;font-size:9px;letter-spacing:1.5px}.footer b{color:#cbd8e6}.footer span{color:var(--cyan);margin:0 10px}.guide-screen h2,.game-head h2{font-size:58px}.guide-lead{color:var(--muted);max-width:680px;line-height:1.8;font-size:13px}.back-link,.text-button{border:0;background:none;color:var(--cyan);font-size:10px;letter-spacing:1.5px;font-weight:800;cursor:pointer;margin-bottom:36px}.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0}.guide-card{background:#102136;border:1px solid #ffffff13;padding:22px;min-height:190px}.guide-card h3{font-size:22px;margin:24px 0 8px}.guide-card p{font-size:11px;color:#94a8bc;line-height:1.7}.keycap{display:inline-grid;place-items:center;min-width:30px;height:30px;border:1px solid #4be7f455;color:var(--cyan);font-size:11px;font-weight:800;margin-right:5px;padding:0 7px}.guide-icon{font-size:27px;color:var(--cyan)}.guide-icon.warning{color:#ffbd59}.game-screen{padding-top:30px}.game-head{display:flex;align-items:center;justify-content:space-between}.game-head h2{margin:12px 0 20px;font-size:42px}.game-head h2 em{color:var(--cyan)}.btn-small{padding:11px 14px;font-size:9px}.hud{display:grid;grid-template-columns:repeat(5,1fr);background:#102136;border:1px solid #ffffff16;margin-bottom:12px}.hud-cell{padding:12px 16px;border-right:1px solid #ffffff12}.hud-cell:last-child{border:0}.hud-cell small{display:block;color:#7e94aa;font-size:8px;letter-spacing:1.5px;margin-bottom:6px}.hud-cell strong{font:700 25px 'Barlow Condensed';letter-spacing:1px}.hud-cell strong i{font:500 12px Inter;color:#8ca0b5}.energy{height:6px;background:#26394c;margin-top:11px}.energy span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#47e7f4,#5bf5a7);transition:width .2s}.game-wrap{position:relative;border:1px solid #3a607a;background:#081321;overflow:hidden}.game-wrap canvas{width:100%;height:auto;display:block;max-height:64vh;object-fit:contain}.game-overlay{position:absolute;inset:0;background:#030914c9;display:grid;place-items:center;backdrop-filter:blur(5px)}.overlay-panel{width:min(90%,390px);background:#102136;border:1px solid #4be7f455;padding:30px;text-align:center;box-shadow:0 20px 70px #0009}.overlay-panel h3{font-size:48px;margin:15px 0}.overlay-panel p{color:#9aadc0;font-size:12px;line-height:1.7}.overlay-panel .btn{width:100%;margin-top:10px}.result-score{padding:14px;margin:16px 0;background:#071522;color:#8fa4b9;font-size:9px;letter-spacing:2px}.result-score strong{display:block;color:var(--cyan);font:800 38px 'Barlow Condensed';margin-top:5px}.text-button{margin:18px 0 0}.game-controls{display:flex;align-items:center;gap:10px;padding:12px 0;color:#7890a8;font-size:8px;letter-spacing:1.2px}.control-btn{width:40px;height:34px;background:#102136;border:1px solid #3c6078;color:var(--cyan);font-size:20px;cursor:pointer}.control-hint{margin-left:auto}.control-hint b{color:var(--red);margin:0 7px}.sound-btn{border:0;background:none;color:var(--cyan);font-size:9px;letter-spacing:1px;cursor:pointer;margin-left:12px}
+@media(max-width:800px){.shell{padding:0 20px}.home-screen{grid-template-columns:1fr;padding-top:38px}.hero-copy{padding:10px 0 0}.hero-visual{height:370px;grid-row:1}.hero-copy{grid-row:2}.hero-car{transform:scale(.8)}.bottom-strip{position:static;margin-top:10px;gap:8px;flex-wrap:wrap}.guide-grid{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:repeat(3,1fr)}.hud-cell:nth-child(3){border-right:0}.hud-cell:nth-child(4),.hud-cell:nth-child(5){border-top:1px solid #ffffff12}.game-controls{flex-wrap:wrap}.control-hint{order:3;width:100%;margin:8px 0 0}.sound-btn{margin-left:auto}.top-status{font-size:8px}.screen{min-height:auto;padding-bottom:25px}}
+@media(max-width:480px){.shell{padding:0 14px}.topbar{height:68px}.top-status{letter-spacing:.5px}.hero-visual{height:300px}.hero-car{transform:scale(.67)}h1{font-size:70px}.guide-grid{grid-template-columns:1fr 1fr}.guide-card{padding:14px;min-height:175px}.guide-card h3{font-size:18px}.guide-card p{font-size:10px}.hud-cell{padding:9px}.hud-cell strong{font-size:21px}.game-head h2{font-size:32px}.btn-small{font-size:8px;padding:9px}.footer{font-size:8px;line-height:2}}
+
+</style>
+</head>
+<body>
+  <div class="scanlines"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CHASE UNIT"><span class="brand-mark">CU</span><span>CHASE<span class="brand-light">UNIT</span><small>ARCADE PURSUIT SIMULATOR</small></span></a>
+      <div class="top-status"><span class="live-dot"></span> SYSTEM ONLINE <span class="separator">/</span> VIỆT NAM</div>
+    </header>
+
+    <section id="homeScreen" class="screen home-screen">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> NHIỆM VỤ ĐẶC BIỆT · 01</div>
+        <h1>TRUY ĐUỔI<br><em>TỐC ĐỘ</em></h1>
+        <p class="intro">Vào vai đội tuần tra trong một thử thách lái xe arcade. Giữ vững tay lái, thu thập bằng chứng và hoàn thành từng chặng đường.</p>
+        <div class="hero-actions">
+          <button id="startBtn" class="btn btn-primary">BẮT ĐẦU NHIỆM VỤ <span>↗</span></button>
+          <button id="guideBtn" class="btn btn-ghost">HƯỚNG DẪN</button>
+        </div>
+        <div class="hero-meta"><span>01—05</span><span class="meta-line"></span><span>5 CẤP ĐỘ</span><span class="meta-line"></span><span>ARCADE MODE</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div>
+        <div class="radar-cross"></div>
+        <div class="radar-label label-top">PATROL UNIT <b>07</b></div>
+        <div class="radar-label label-bottom">TARGET TRACKING <b>ACTIVE</b></div>
+        <div class="hero-car"><div class="car-light left"></div><div class="car-light right"></div><div class="car-roof"></div><div class="car-windshield"></div><div class="car-hood"><span>POLICE</span></div><div class="car-grille"></div><div class="car-bumper"></div><div class="wheel wheel-l"></div><div class="wheel wheel-r"></div></div>
+        <div class="speed-stamp"><strong>120</strong><small>KM/H</small></div>
+        <div class="visual-caption">NIGHT PATROL <span>●</span> CITY SECTOR</div>
+      </div>
+      <div class="bottom-strip"><span>ĐỖ HỮU THIỆN · IT26M</span><span>DESIGNED FOR WEB PROGRAMMING</span><span>© 2026 CHASE UNIT</span></div>
+    </section>
+
+    <section id="guideScreen" class="screen guide-screen hidden">
+      <button class="back-link" id="backHome">← TRỞ VỀ</button>
+      <div class="eyebrow">FIELD MANUAL / HƯỚNG DẪN</div>
+      <h2>LUẬT CHƠI <em>CƠ BẢN</em></h2>
+      <p class="guide-lead">Đây là trò chơi đua xe arcade giả lập. Điều khiển xe tuần tra qua các làn đường, tránh chướng ngại vật và thu thập huy hiệu.</p>
+      <div class="guide-grid">
+        <article class="guide-card"><span class="keycap">←</span><span class="keycap">→</span><h3>ĐỔI LÀN</h3><p>Dùng phím mũi tên trái/phải hoặc nút trên màn hình để chuyển làn.</p></article>
+        <article class="guide-card"><span class="keycap">SPACE</span><h3>TĂNG TỐC</h3><p>Nhấn giữ Space để tăng tốc trong thời gian ngắn. Hãy dùng đúng lúc.</p></article>
+        <article class="guide-card"><span class="guide-icon">✦</span><h3>THU THẬP</h3><p>Đi qua các huy hiệu sáng để cộng điểm và tăng tiến độ nhiệm vụ.</p></article>
+        <article class="guide-card"><span class="guide-icon warning">!</span><h3>TRÁNH VA CHẠM</h3><p>Né xe giao thông và vật cản. Va chạm làm giảm năng lượng nhiệm vụ.</p></article>
+      </div>
+      <button id="guideStart" class="btn btn-primary">ĐÃ HIỂU — VÀO GAME <span>↗</span></button>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="game-head">
+        <div><div class="eyebrow">LIVE OPERATION / CITY SECTOR</div><h2>ĐỘI TUẦN TRA <em>07</em></h2></div>
+        <button id="exitBtn" class="btn btn-ghost btn-small">THOÁT NHIỆM VỤ</button>
+      </div>
+      <div class="hud">
+        <div class="hud-cell"><small>ĐIỂM SỐ</small><strong id="score">000000</strong></div>
+        <div class="hud-cell"><small>CẤP ĐỘ</small><strong id="level">01 <i>/ 05</i></strong></div>
+        <div class="hud-cell"><small>HUY HIỆU</small><strong id="tokens">0</strong></div>
+        <div class="hud-cell"><small>NĂNG LƯỢNG</small><div class="energy"><span id="energyBar"></span></div></div>
+        <div class="hud-cell"><small>TIẾN ĐỘ</small><strong id="progress">0%</strong></div>
+      </div>
+      <div class="game-wrap">
+        <canvas id="gameCanvas" width="900" height="560" aria-label="Trò chơi truy đuổi arcade"></canvas>
+        <div class="game-overlay" id="pauseOverlay"><div class="overlay-panel"><div class="eyebrow">MISSION PAUSED</div><h3>TẠM DỪNG</h3><p>Nhấn tiếp tục để quay lại đường đua.</p><button id="resumeBtn" class="btn btn-primary">TIẾP TỤC</button></div></div>
+        <div class="game-overlay hidden" id="resultOverlay"><div class="overlay-panel"><div class="eyebrow" id="resultEyebrow">MISSION COMPLETE</div><h3 id="resultTitle">HOÀN THÀNH!</h3><p id="resultText">Bạn đã hoàn thành nhiệm vụ.</p><div class="result-score">ĐIỂM SỐ <strong id="finalScore">0</strong></div><button id="nextBtn" class="btn btn-primary">CHƠI TIẾP <span>↗</span></button><button id="retryBtn" class="btn btn-ghost">CHƠI LẠI</button><button id="homeBtn" class="text-button">VỀ TRANG CHỦ</button></div></div>
+      </div>
+      <div class="game-controls">
+        <button id="leftBtn" class="control-btn">←</button><span>ĐỔI LÀN</span><button id="rightBtn" class="control-btn">→</button>
+        <span class="control-hint">SPACE: TĂNG TỐC <b>·</b> P: TẠM DỪNG</span>
+        <button id="soundBtn" class="sound-btn">♫ ÂM THANH: BẬT</button>
+      </div>
+    </section>
+    <footer class="footer">TÁC GIẢ <b>ĐỖ HỮU THIỆN</b> <span>·</span> LỚP <b>IT26M</b> <span>·</span> HỌC PHẦN LẬP TRÌNH WEB</footer>
+  </main>
+  <script>
+const $ = id => document.getElementById(id);
+const homeScreen=$('homeScreen'), guideScreen=$('guideScreen'), gameScreen=$('gameScreen');
+const canvas=$('gameCanvas'), ctx=canvas.getContext('2d');
+let running=false, paused=true, raf=0, score=0, tokens=0, energy=100, level=1, progress=0, speed=1, spawnTick=0, objects=[], playerLane=1, soundOn=true, audioCtx=null, lastTime=0;
+const lanes=[0.29,0.50,0.71];
+const levelTargets=[12,18,24,30,36];
+let flash=0, shake=0;
+
+function showScreen(which){[homeScreen,guideScreen,gameScreen].forEach(s=>s.classList.add('hidden'));which.classList.remove('hidden');}
+$('startBtn').onclick=startGame; $('guideStart').onclick=startGame;
+$('guideBtn').onclick=()=>showScreen(guideScreen); $('backHome').onclick=()=>showScreen(homeScreen);
+$('exitBtn').onclick=()=>{stopGame();showScreen(homeScreen)};
+$('resumeBtn').onclick=()=>{paused=false;$('pauseOverlay').classList.add('hidden');lastTime=performance.now();loop(lastTime)};
+$('retryBtn').onclick=()=>startGame(); $('homeBtn').onclick=()=>{stopGame();showScreen(homeScreen)};
+$('nextBtn').onclick=()=>{if(level<5){level++;resetStage()}else{startGame()}};
+$('leftBtn').onclick=()=>changeLane(-1); $('rightBtn').onclick=()=>changeLane(1);
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent='♫ ÂM THANH: '+(soundOn?'BẬT':'TẮT');if(soundOn)tone(520,.08)};
+function sound(f=440,d=.08,type='sine',vol=.035){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}catch(e){}}
+function tone(f,d){sound(f,d,'triangle')}
+function startGame(){score=0;tokens=0;energy=100;level=1;progress=0;playerLane=1;objects=[];speed=1;spawnTick=0;running=true;paused=false;flash=0;shake=0;showScreen(gameScreen);$('pauseOverlay').classList.add('hidden');$('resultOverlay').classList.add('hidden');updateHud();lastTime=performance.now();cancelAnimationFrame(raf);sound(620,.12);loop(lastTime)}
+function stopGame(){running=false;paused=true;cancelAnimationFrame(raf)}
+function resetStage(){score+=level*250;tokens=0;progress=0;energy=Math.min(100,energy+25);objects=[];speed=1+level*.13;playerLane=1;paused=false;$('resultOverlay').classList.add('hidden');updateHud();lastTime=performance.now();loop(lastTime);sound(720,.18)}
+function changeLane(dir){if(!running||paused)return;playerLane=Math.max(0,Math.min(2,playerLane+dir));sound(300+playerLane*80,.04,'square',.018)}
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','p','P'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')changeLane(-1);if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')changeLane(1);if(e.code==='Space'&&running&&!paused)speed=1.65;if((e.key==='p'||e.key==='P')&&running)togglePause()});
+document.addEventListener('keyup',e=>{if(e.code==='Space')speed=1+level*.13});
+function togglePause(){if(!running)return;paused=!paused;$('pauseOverlay').classList.toggle('hidden',!paused);if(!paused){lastTime=performance.now();loop(lastTime)}else cancelAnimationFrame(raf)}
+function updateHud(){$('score').textContent=String(score).padStart(6,'0');$('level').innerHTML=String(level).padStart(2,'0')+' <i>/ 05</i>';$('tokens').textContent=tokens;$('energyBar').style.width=energy+'%';$('progress').textContent=Math.min(100,Math.round(progress/levelTargets[level-1]*100))+'%'}
+function roadGeometry(y){let t=y/canvas.height;let half=90+t*260;return {left:450-half,right:450+half}}
+function spawnObject(){let lane=Math.floor(Math.random()*3),type=Math.random()<.23?'token':'traffic';objects.push({lane,y:-80,type,seed:Math.random(),passed:false})}
+function drawRoad(dt){let w=canvas.width,h=canvas.height;let sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#071321');sky.addColorStop(.6,'#18344a');sky.addColorStop(1,'#101c2b');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ // distant city skyline
+ for(let i=0;i<34;i++){let x=i*29+(i%3)*7, bh=45+(i*37%95);ctx.fillStyle=i%2?'#10273a':'#0c2032';ctx.fillRect(x,220-bh,19,bh);if(i%3===0){ctx.fillStyle='#f5c66a55';for(let yy=230-bh;yy<215;yy+=13)ctx.fillRect(x+5,yy,3,4)}}
+ // road perspective
+ let topL=360,topR=540,botL=70,botR=830;ctx.fillStyle='#29323b';ctx.beginPath();ctx.moveTo(topL,0);ctx.lineTo(topR,0);ctx.lineTo(botR,h);ctx.lineTo(botL,h);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#d6e2e9';ctx.beginPath();ctx.moveTo(topL-5,0);ctx.lineTo(topL+3,0);ctx.lineTo(botL+8,h);ctx.lineTo(botL-5,h);ctx.fill();ctx.beginPath();ctx.moveTo(topR-3,0);ctx.lineTo(topR+5,0);ctx.lineTo(botR+5,h);ctx.lineTo(botR-8,h);ctx.fill();
+ // road lane lines animated
+ let offset=(performance.now()*.00035*speed)%1;for(let lane=1;lane<=2;lane++){for(let i=0;i<12;i++){let t=(i/12+offset)%1,y=t*t*h;let g=roadGeometry(y);let x=g.left+(g.right-g.left)*lane/3;let len=5+t*24;ctx.fillStyle='#d7e1e788';ctx.fillRect(x-2,y,len>14?4:3,len)}}
+ // roadside lights
+ for(let i=0;i<9;i++){let t=((i/9+(performance.now()*.00012*speed))%1);let y=t*t*h;let g=roadGeometry(y);for(let side of [-1,1]){let x=450+side*(g.right-g.left)/2+side*(20+t*35);ctx.fillStyle='#46e5f4';ctx.globalAlpha=.25+t*.5;ctx.fillRect(x,y-16-t*12,2,16+t*12);ctx.globalAlpha=1}}
+}
+function drawCar(x,y,scale,isPlayer=false){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.shadowColor=isPlayer?'#47eaff':'#000';ctx.shadowBlur=isPlayer?22:8;
+ let body=isPlayer?'#e8edf2':'#d84a4e';ctx.fillStyle='#0b1119';roundRect(-25,-43,50,88,10);ctx.fill();ctx.fillStyle=body;roundRect(-22,-42,44,82,9);ctx.fill();ctx.fillStyle=isPlayer?'#233e54':'#243443';ctx.beginPath();ctx.moveTo(-16,-25);ctx.lineTo(-12,-37);ctx.lineTo(12,-37);ctx.lineTo(16,-25);ctx.lineTo(18,8);ctx.lineTo(-18,8);ctx.closePath();ctx.fill();ctx.fillStyle='#82b4c9';ctx.fillRect(-14,-22,28,22);ctx.fillStyle='#132536';ctx.fillRect(-15,7,30,15);ctx.fillStyle=isPlayer?'#f7ffff':'#ffdb9b';ctx.fillRect(-18,-39,9,5);ctx.fillRect(9,-39,9,5);ctx.fillStyle='#ff394c';ctx.fillRect(-17,32,8,5);ctx.fillRect(9,32,8,5);if(isPlayer){ctx.fillStyle='#182c3e';ctx.fillRect(-7,-4,14,7);ctx.fillStyle='#46e5f4';ctx.fillRect(-3,-3,6,5);ctx.fillStyle='#fff';ctx.font='bold 7px Arial';ctx.textAlign='center';ctx.fillText('POLICE',0,19)}ctx.restore()}
+function drawToken(x,y,scale){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.shadowColor='#ffe17a';ctx.shadowBlur=20;ctx.fillStyle='#ffe17a';ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#704c14';ctx.font='bold 17px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('★',0,1);ctx.restore()}
+function drawScene(){drawRoad();let h=canvas.height;objects.sort((a,b)=>a.y-b.y);for(let o of objects){let t=Math.max(.08,o.y/h),g=roadGeometry(o.y),x=g.left+(g.right-g.left)*(o.lane+.5)/3,sc=.25+t*.78;if(o.type==='token')drawToken(x,o.y,sc);else drawCar(x,o.y,sc,false)}let pg=roadGeometry(h*.84),px=pg.left+(pg.right-pg.left)*(playerLane+.5)/3;drawCar(px,h*.84,.95,true);
+ if(flash>0){ctx.fillStyle=`rgba(255,65,80,${flash*.28})`;ctx.fillRect(0,0,canvas.width,canvas.height);flash=Math.max(0,flash-.04)}
+ // vignette
+ let vg=ctx.createRadialGradient(450,280,130,450,280,500);vg.addColorStop(.5,'transparent');vg.addColorStop(1,'#02071199');ctx.fillStyle=vg;ctx.fillRect(0,0,900,560);
+ ctx.fillStyle='#d7e8f5';ctx.font='bold 12px Arial';ctx.fillText('SECTOR 0'+level+'  /  NIGHT PATROL',24,30);ctx.fillStyle='#46e5f4';ctx.fillRect(24,42,100,2)}
+function loop(now){if(!running||paused)return;let dt=Math.min(32,now-lastTime);lastTime=now;let factor=dt/16.67;spawnTick+=factor*(.022+level*.003)*speed;if(spawnTick>1){spawnTick=0;spawnObject()}
+ let move=2.5*speed*factor;for(let o of objects){o.y+=move*(o.type==='token'?1.02:1);let t=o.y/560,g=roadGeometry(o.y),x=g.left+(g.right-g.left)*(o.lane+.5)/3;let playerX=roadGeometry(470).left+(roadGeometry(470).right-roadGeometry(470).left)*(playerLane+.5)/3;
+ if(!o.passed&&o.y>420&&o.y<500&&Math.abs(x-playerX)<43){o.passed=true;if(o.type==='token'){tokens++;score+=150+level*20;progress++;sound(880,.09,'sine',.04)}else{energy=Math.max(0,energy-22);score=Math.max(0,score-50);flash=1;shake=5;sound(100,.2,'sawtooth',.05);}}
+ if(o.y>575&&!o.passed){o.passed=true;if(o.type==='traffic'){score+=10;}}
+ }
+ objects=objects.filter(o=>o.y<620);score+=Math.floor(factor*level*1.5);if(progress>=levelTargets[level-1]){running=false;paused=true;cancelAnimationFrame(raf);showResult(true);updateHud();return}if(energy<=0){running=false;paused=true;cancelAnimationFrame(raf);showResult(false);return}
+ updateHud();drawScene();raf=requestAnimationFrame(loop)}
+function showResult(won){$('resultOverlay').classList.remove('hidden');$('resultEyebrow').textContent=won?'MISSION COMPLETE':'MISSION FAILED';$('resultTitle').textContent=won?(level===5?'CHIẾN DỊCH HOÀN TẤT':'CHẶNG ĐÃ HOÀN THÀNH'):'NHIỆM VỤ KẾT THÚC';$('resultText').textContent=won?'Bạn đã thu thập đủ huy hiệu của chặng này. Sẵn sàng cho thử thách tiếp theo!':'Năng lượng nhiệm vụ đã hết. Hãy thử lại và quan sát đường đi cẩn thận hơn.';$('finalScore').textContent=score.toLocaleString('vi-VN');$('nextBtn').classList.toggle('hidden',!won);$('retryBtn').textContent=won?'CHƠI LẠI CHẶNG':'THỬ LẠI';if(won)sound(950,.25)}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+// Initial canvas scene
+drawScene();
+</script>
+</body>
+</html>
